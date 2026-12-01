@@ -47,9 +47,9 @@ query($login: String!) {
 
 THEMES = {
     "light": {"bg": "#ffffff", "border": "#d0d7de", "text": "#1f2328", "muted": "#59636e",
-              "accent": "#0f766e", "track": "#eaeef2"},
+              "accent": "#0891b2", "track": "#eaeef2"},
     "dark": {"bg": "#0d1117", "border": "#30363d", "text": "#e6edf3", "muted": "#9198a1",
-             "accent": "#2dd4bf", "track": "#21262d"},
+             "accent": "#22d3ee", "track": "#21262d"},
 }
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace"

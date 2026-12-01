@@ -6,8 +6,9 @@ every project banner read as one visual system. Re-run after editing:
     python scripts/build_art.py
 
 Outputs:
-    assets/banner-light.svg, assets/banner-dark.svg   profile hero
-    assets/projects/<slug>.svg                        project art (theme-neutral)
+    assets/projects/<slug>.svg      project art (theme-neutral)
+
+The profile hero, terminal card, headers and footer live in build_flair.py.
 
 SVGs use system fonts only (GitHub serves README images without web fonts)
 and SMIL animation only (no scripts), which GitHub renders inside <img>.
@@ -193,7 +194,7 @@ PROJECTS = [
     {"slug": "similarityiq", "name": "SimilarityIQ", "kicker": "ASSIGNMENT SIMILARITY",
      "tagline": "Lexical + semantic plagiarism review for teachers",
      "stack": "Next.js 14 · FastAPI · Sentence-BERT · scikit-learn",
-     "bg1": "#0f0d2e", "bg2": "#27236b", "accent": "#a5b4fc", "motif": motif_similarity},
+     "bg1": "#071426", "bg2": "#12355b", "accent": "#7aa2f7", "motif": motif_similarity},
     {"slug": "carbonlens", "name": "Carbon Lens AI", "kicker": "ESG CLAIM AUDITOR",
      "tagline": "Claim-by-claim credibility for climate reports",
      "stack": "FastAPI · NLP pipeline · evidence scoring · Next.js",
@@ -201,7 +202,7 @@ PROJECTS = [
     {"slug": "iteanary", "name": "Iteanary.ai", "kicker": "AI TRAVEL PLANNER",
      "tagline": "Structured itineraries you can edit by chatting",
      "stack": "React · Express · MongoDB · OpenAI JSON output",
-     "bg1": "#04202d", "bg2": "#0b4057", "accent": "#fb7185", "motif": motif_iteanary},
+     "bg1": "#04202d", "bg2": "#0b4057", "accent": "#fbbf24", "motif": motif_iteanary},
     {"slug": "krushimitra", "name": "KrushiMitra", "kicker": "SMART INDIA HACKATHON · TOP 10",
      "tagline": "AI crop-disease detection for farmers",
      "stack": "Led a 6-member team · national finalist",
@@ -211,12 +212,10 @@ PROJECTS = [
 
 def main() -> None:
     (ROOT / "assets" / "projects").mkdir(parents=True, exist_ok=True)
-    for name, theme in BANNER_THEMES.items():
-        (ROOT / "assets" / f"banner-{name}.svg").write_text(banner(theme), encoding="utf-8")
     for p in PROJECTS:
         svg = project_frame(p, p["motif"](p["accent"]))
         (ROOT / "assets" / "projects" / f"{p['slug']}.svg").write_text(svg, encoding="utf-8")
-    print("wrote banner-light/dark +", ", ".join(p["slug"] for p in PROJECTS))
+    print("wrote project art:", ", ".join(p["slug"] for p in PROJECTS))
 
 
 if __name__ == "__main__":
